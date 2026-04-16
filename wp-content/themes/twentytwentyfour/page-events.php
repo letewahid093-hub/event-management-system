@@ -2,8 +2,14 @@
 /*
 Template Name: All Events
 */
+<?php get_search_form(); ?>
+<?php get_header(); ?>
 
-get_header(); ?>
+<?php
+if ($_POST) {
+    echo "<p>Registration successful!</p>";
+}
+?>
 
 <h1>All Events</h1>
 
@@ -38,6 +44,11 @@ if($query->have_posts()) :
 <div><?php the_content(); ?></div>
 
 </div>
+<form method="post">
+  <input type="text" name="name" placeholder="Your Name" required>
+  <input type="email" name="email" placeholder="Your Email" required>
+  <button type="submit">Register</button>
+</form>
 
 <?php
     endwhile;

@@ -27,3 +27,19 @@ h1{
     max-width:100%;
     height:auto;
 }
+form {
+  margin-top: 10px;
+}
+
+input {
+  display: block;
+  margin: 5px 0;
+  padding: 8px;
+}
+
+button {
+  background: #0073aa;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+}
