@@ -11,9 +11,10 @@ if ($_POST) {
 }
 ?>
 
-<h1>All Events</h1>
+
 
 <?php
+<h1>All Events</h1>
 $args = array(
     'post_type' => 'event',
     'posts_per_page' => -1, // show all events
