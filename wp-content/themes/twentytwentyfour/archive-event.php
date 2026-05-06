@@ -1,40 +1,28 @@
 <?php get_header(); ?>
 
-<h1 style="text-align:center;">All Events</h1>
+<h1>All Events</h1>
 
-<div class="events-container">
+<div class="grid">
 
-<?php
-if (have_posts()) :
+<?php while (have_posts()) : the_post(); ?>
 
-    while (have_posts()) : the_post();
-
-        $date = get_post_meta(get_the_ID(), '_event_date', true);
-        $location = get_post_meta(get_the_ID(), '_event_location', true);
-?>
-
-    <div class="event-card">
-
-        <?php if (has_post_thumbnail()) {
-            the_post_thumbnail('medium');
-        } ?>
-
+    <div class="card">
         <h2><?php the_title(); ?></h2>
 
-        <p>📅 <?php echo esc_html($date); ?></p>
-        <p>📍 <?php echo esc_html($location); ?></p>
+        <?php
+        $date = get_post_meta(get_the_ID(), '_event_date', true);
+        $location = get_post_meta(get_the_ID(), '_event_location', true);
+        ?>
 
-        <a href="<?php the_permalink(); ?>">View Event</a>
+        <p>📅 <?php echo $date; ?></p>
+        <p>📍 <?php echo $location; ?></p>
 
+       <a class="event-btn" href="<?php echo esc_url(get_permalink()); ?>">
+    View Event
+</a>
     </div>
 
-<?php
-    endwhile;
-
-else :
-    echo "<p>No events found</p>";
-endif;
-?>
+<?php endwhile; ?>
 
 </div>
 

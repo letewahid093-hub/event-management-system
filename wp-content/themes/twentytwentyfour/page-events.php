@@ -14,7 +14,7 @@ $args = array(
     'post_type' => 'event',
     'posts_per_page' => -1,
     'orderby' => 'meta_value',
-    'meta_key' => '_event_date', // ✅ correct key
+    'meta_key' => '_event_date',
     'order' => 'ASC'
 );
 
@@ -30,18 +30,18 @@ if ($query->have_posts()) :
 
     <div class="event-card">
 
-        <?php if (has_post_thumbnail()) {
-            the_post_thumbnail('medium');
-        } ?>
-
-        <h2><?php the_title(); ?></h2>
-
+        <!-- IMAGE FIX -->
+       <?php if ( has_post_thumbnail() ) : ?>
+    <?php the_post_thumbnail('medium'); ?>
+<?php endif; ?>
         <p>📅 <strong>Date:</strong> <?php echo esc_html($date); ?></p>
         <p>📍 <strong>Location:</strong> <?php echo esc_html($location); ?></p>
 
         <div><?php the_content(); ?></div>
 
-        <a class="view-btn" href="<?php the_permalink(); ?>">View Event</a>
+        <a class="event-btn" href="<?php echo esc_url(get_permalink()); ?>">
+            View Event
+        </a>
 
     </div>
 
